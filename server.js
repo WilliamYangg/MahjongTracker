@@ -32,16 +32,31 @@ async function saveDatabase(data) {
     await fs.writeFile(DB_FILE, JSON.stringify(data, null, 2), 'utf8');
 }
 
-// Initialize player if doesn't exist
-function ensurePlayer(data, name) {
-    if (!data.players[name]) {
-        data.players[name] = {
-            wins: 0,
-            games_played: 0,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-        };
+// Helper function to find player by name (case-insensitive)
+function findPlayerByName(data, name) {
+    const normalizedName = name.toLowerCase();
+    for (const [key, value] of Object.entries(data.players)) {
+        if (key.toLowerCase() === normalizedName) {
+            return key; // Return the actual key (with original casing)
+        }
     }
+    return null;
+}
+
+// Initialize player if doesn't exist (case-insensitive)
+function ensurePlayer(data, name) {
+    const existingKey = findPlayerByName(data, name);
+    if (existingKey) {
+        return existingKey; // Return the existing key with original casing
+    }
+    // Store with the name as provided (first occurrence)
+    data.players[name] = {
+        wins: 0,
+        games_played: 0,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+    };
+    return name;
 }
 
 // API Routes
@@ -86,13 +101,13 @@ app.post('/api/sessions', verifyPassword, async (req, res) => {
                 throw new Error('Win count cannot be negative');
             }
             
-            // Ensure player exists
-            ensurePlayer(data, name);
+            // Ensure player exists (case-insensitive, returns actual key)
+            const actualKey = ensurePlayer(data, name);
             
-            // Update player stats
-            data.players[name].wins += winsNum;
-            data.players[name].games_played += totalWins;
-            data.players[name].updated_at = new Date().toISOString();
+            // Update player stats using the actual key (with original casing)
+            data.players[actualKey].wins += winsNum;
+            data.players[actualKey].games_played += totalWins;
+            data.players[actualKey].updated_at = new Date().toISOString();
         });
         
         // Save database
@@ -115,13 +130,13 @@ app.get('/api/players/:name', async (req, res) => {
     try {
         const data = await loadDatabase();
         const playerName = decodeURIComponent(req.params.name);
-        const player = data.players[playerName];
+        const actualKey = findPlayerByName(data, playerName);
         
-        if (!player) {
+        if (!actualKey) {
             return res.status(404).json({ error: 'Player not found' });
         }
         
-        res.json({ name: playerName, ...player });
+        res.json({ name: actualKey, ...data.players[actualKey] });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -155,18 +170,20 @@ app.put('/api/players/:name', verifyPassword, async (req, res) => {
         
         const data = await loadDatabase();
         
-        if (!data.players[playerName]) {
+        // Find player case-insensitively
+        const actualKey = findPlayerByName(data, playerName);
+        if (!actualKey) {
             return res.status(404).json({ error: 'Player not found' });
         }
         
-        // Update player stats
-        data.players[playerName].wins = winsNum;
-        data.players[playerName].games_played = gamesNum;
-        data.players[playerName].updated_at = new Date().toISOString();
+        // Update player stats using the actual key (with original casing)
+        data.players[actualKey].wins = winsNum;
+        data.players[actualKey].games_played = gamesNum;
+        data.players[actualKey].updated_at = new Date().toISOString();
         
         await saveDatabase(data);
         
-        res.json({ success: true, player: { name: playerName, ...data.players[playerName] } });
+        res.json({ success: true, player: { name: actualKey, ...data.players[actualKey] } });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -178,11 +195,13 @@ app.delete('/api/players/:name', verifyPassword, async (req, res) => {
         const data = await loadDatabase();
         const playerName = decodeURIComponent(req.params.name);
         
-        if (!data.players[playerName]) {
+        // Find player case-insensitively
+        const actualKey = findPlayerByName(data, playerName);
+        if (!actualKey) {
             return res.status(404).json({ error: 'Player not found' });
         }
         
-        delete data.players[playerName];
+        delete data.players[actualKey];
         await saveDatabase(data);
         
         res.json({ success: true });

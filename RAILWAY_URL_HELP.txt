@@ -1,0 +1,41 @@
+Finding Your Railway URL:
+
+The domain/URL is usually shown in the MAIN PROJECT VIEW, not in Settings.
+
+Here's where to find it:
+
+METHOD 1: Main Dashboard
+-------------------------
+1. Go back to your Railway project's main page (click on the project name at the top)
+2. Look at the service card - it should show:
+   - A URL like "https://your-app-name.up.railway.app"
+   - Or click on the service name to see more details
+
+METHOD 2: Service Settings
+-------------------------
+1. Click on your SERVICE (not the project settings)
+2. Look for "Settings" tab on the SERVICE
+3. There should be a "Domains" or "Networking" section there
+4. Or check the "Variables" tab - sometimes the URL is shown there
+
+METHOD 3: Generate Domain
+-------------------------
+1. Click on your SERVICE (the actual service, not the project)
+2. In the service view, look for:
+   - A "Settings" tab
+   - A "Networking" section
+   - Or a "Generate Domain" button
+
+METHOD 4: Check the Deploy Logs
+-------------------------
+1. Click on your service
+2. Go to "Deployments" tab
+3. Click on the latest deployment
+4. The URL might be shown in the deployment logs
+
+If you still can't find it:
+- The URL might be: https://YOUR-PROJECT-NAME.up.railway.app
+- Or check the service's main page - Railway usually shows the URL prominently
+
+Let me know what you see in your service view!
+
