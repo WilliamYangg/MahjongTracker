@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahjong Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🀄 Mahjong Tracker</h1>
+            <p class="subtitle">Track wins, games played, and win rates for your mahjong sessions</p>
+        </header>
+
+        <main>
+            <!-- Add Session Section -->
+            <section class="add-session">
+                <h2>Add New Session</h2>
+                <div class="session-form">
+                    <div class="players-input">
+                        <div class="player-row">
+                            <input type="text" class="player-name" placeholder="Player name" />
+                            <input type="number" class="player-wins" placeholder="Wins" min="0" />
+                            <button type="button" class="remove-player-btn">Remove</button>
+                        </div>
+                    </div>
+                    <div class="session-password">
+                        <label>
+                            <span>Password Required:</span>
+                            <input type="password" id="session-password" placeholder="Enter password to add session" />
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="add-player-btn" class="btn-secondary">+ Add Player</button>
+                        <button type="button" id="add-session-btn" class="btn-primary">Add Session</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Edit Player Section -->
+            <section class="edit-player-section" id="edit-section" style="display: none;">
+                <h2>Edit Player</h2>
+                <div class="edit-form">
+                    <input type="text" id="edit-player-name" placeholder="Player name" readonly />
+                    <div class="edit-inputs">
+                        <label>
+                            <span>Total Wins:</span>
+                            <input type="number" id="edit-player-wins" min="0" />
+                        </label>
+                        <label>
+                            <span>Games Played:</span>
+                            <input type="number" id="edit-player-games" min="0" />
+                        </label>
+                    </div>
+                    <div class="password-section">
+                        <label>
+                            <span>Password Required:</span>
+                            <input type="password" id="edit-password" placeholder="Enter password to edit" />
+                        </label>
+                    </div>
+                    <div class="edit-actions">
+                        <button type="button" id="save-edit-btn" class="btn-primary">Save Changes</button>
+                        <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
+                        <button type="button" id="delete-player-btn" class="btn-danger">Delete Player</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-header">
+                    <h2>Player Statistics</h2>
+                    <div class="sort-controls">
+                        <label for="sort-select">Sort by:</label>
+                        <select id="sort-select">
+                            <option value="games">Most Games Played</option>
+                            <option value="games-asc">Least Games Played</option>
+                            <option value="wins">Most Wins</option>
+                            <option value="wins-asc">Least Wins</option>
+                            <option value="winrate">Highest Win Rate</option>
+                            <option value="winrate-asc">Lowest Win Rate</option>
+                            <option value="name">Name (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="stats-container" class="stats-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
